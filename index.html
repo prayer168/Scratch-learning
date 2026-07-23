@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scratch 自學 240 天課程網站</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="主要導覽">
+      <a class="brand" href="#top" aria-label="Scratch 自學首頁">
+        <span class="brand-mark">S</span>
+        <span>Scratch-learning</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#roadmap">課程路線</a>
+        <a href="#studio">專題工作室</a>
+        <a href="#progress">學習進度</a>
+      </div>
+    </nav>
+
+    <section id="top" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">120 天入門 + 120 天進階</p>
+        <h1>Scratch 自學 240 天課程網站</h1>
+        <p class="hero-text">
+          從積木邏輯、動畫、遊戲互動開始，逐步進入變數、清單、廣播、分身、演算法與專題設計。
+        </p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#roadmap">開始學習</a>
+          <button class="secondary-action" type="button" id="pickToday">抽今天任務</button>
+        </div>
+      </div>
+
+      <div class="scratch-board" aria-label="Scratch 積木視覺示意">
+        <div class="stage-window">
+          <div class="sprite-face">
+            <span class="eye left"></span>
+            <span class="eye right"></span>
+            <span class="smile"></span>
+          </div>
+          <div class="motion-path"></div>
+        </div>
+        <div class="block-stack">
+          <span class="block event">當綠旗被點擊</span>
+          <span class="block motion">移動 10 點</span>
+          <span class="block looks">說出 Hello!</span>
+          <span class="block control">重複 10 次</span>
+          <span class="block sensing">如果碰到邊緣就反彈</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="stats-strip" id="progress" aria-label="課程進度摘要">
+      <article>
+        <strong id="doneCount">0</strong>
+        <span>已完成天數</span>
+      </article>
+      <article>
+        <strong>240</strong>
+        <span>完整課程天數</span>
+      </article>
+      <article>
+        <strong id="phaseLabel">入門</strong>
+        <span>目前建議階段</span>
+      </article>
+      <article>
+        <strong id="percentLabel">0%</strong>
+        <span>完成比例</span>
+      </article>
+    </section>
+
+    <section class="toolbar" aria-label="課程篩選工具">
+      <div class="search-box">
+        <label for="searchInput">搜尋課程</label>
+        <input id="searchInput" type="search" placeholder="輸入：遊戲、變數、廣播、清單、AI..." autocomplete="off">
+      </div>
+      <div class="filter-group" role="group" aria-label="階段篩選">
+        <button class="filter-btn active" type="button" data-filter="all">全部</button>
+        <button class="filter-btn" type="button" data-filter="beginner">120 天入門</button>
+        <button class="filter-btn" type="button" data-filter="advanced">120 天進階</button>
+      </div>
+    </section>
+
+    <section id="roadmap" class="roadmap">
+      <div class="section-heading">
+        <p class="eyebrow">Roadmap</p>
+        <h2>每日課程路線</h2>
+        <p>每一天都包含學習重點、實作任務與延伸挑戰。點選卡片可查看細節並標記完成。</p>
+      </div>
+      <div class="course-grid" id="courseGrid" aria-live="polite"></div>
+    </section>
+
+    <section id="studio" class="studio">
+      <div class="section-heading">
+        <p class="eyebrow">Project Studio</p>
+        <h2>階段專題成果</h2>
+        <p>每 30 天完成一個作品，逐步累積成可以展示的 Scratch 作品集。</p>
+      </div>
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+  </main>
+
+  <dialog class="lesson-dialog" id="lessonDialog">
+    <button class="dialog-close" type="button" id="closeDialog" aria-label="關閉">×</button>
+    <div class="dialog-body" id="lessonDetail"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
